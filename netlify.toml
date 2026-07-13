@@ -1,0 +1,36 @@
+# Déploiement Netlify — build Vite + en-têtes de sécurité HTTP.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# SPA : toutes les routes renvoient vers index.html (Vue Router).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# ── En-têtes de sécurité (appliqués à toutes les réponses) ──────────
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Politique de sécurité du contenu — miroir du <meta> dans index.html.
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.emailjs.com; form-action 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'"
+    # Force HTTPS pendant 2 ans, sous-domaines inclus.
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
+    # Empêche l'affichage du site dans une iframe (clickjacking).
+    X-Frame-Options = "DENY"
+    # Bloque le MIME-sniffing.
+    X-Content-Type-Options = "nosniff"
+    # Limite les informations de référent envoyées.
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    # Désactive des API sensibles par défaut.
+    Permissions-Policy = "geolocation=(), microphone=(), camera=(), payment=(), usb=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+    X-DNS-Prefetch-Control = "off"
+
+# Cache long pour les assets versionnés (hash dans le nom de fichier).
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
