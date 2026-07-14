@@ -46,7 +46,7 @@ const since = '2024 — Lyon'
       </div>
     </div>
 
-    <div class="masthead" data-intro>
+    <div class="masthead" data-hero-fade>
       <div class="masthead__meta mono">
         <span>Développement créatif</span>
         <span class="sep">/</span>

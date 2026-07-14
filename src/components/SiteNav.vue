@@ -16,7 +16,7 @@ const links = [
 </script>
 
 <template>
-  <nav class="nav">
+  <nav class="nav" data-nav>
     <template v-if="variant === 'home'">
       <div class="nav__links">
         <a v-for="l in links" :key="l.href" :href="l.href" class="nav__link">{{ l.label }}</a>

@@ -1,8 +1,6 @@
 <script setup>
 const socials = [
-  { label: 'GitHub', href: 'https://github.com/', external: true },
-  { label: 'X', href: 'https://x.com/', external: true },
-  { label: 'Email', href: 'mailto:dldvlpr@gmail.com', external: false },
+  { label: 'GitHub', href: 'https://github.com/dldvlpr', external: true },
 ]
 </script>
 

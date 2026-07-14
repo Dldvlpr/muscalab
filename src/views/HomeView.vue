@@ -27,7 +27,7 @@ useScrollFx(root)
 
     <main>
       <HeroSection />
-      <div class="divider" data-reveal aria-hidden="true" />
+      <div class="divider" data-draw aria-hidden="true" />
       <ProjectsSection />
       <StackSection />
       <JournalSection />
